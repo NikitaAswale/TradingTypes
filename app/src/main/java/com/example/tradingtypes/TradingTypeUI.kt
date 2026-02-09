@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -242,16 +243,18 @@ fun TradingTypeUI() {
                 shape = RoundedCornerShape(8.dp),
                 border = BorderStroke(1.dp, color = Color.Gray),
             ) {
+                Row(modifier = Modifier.fillMaxWidth()
+                    .padding(4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(
+                        text = "Overtrading",
+                        fontWeight = FontWeight.Normal,
+                        color = Color.White,
+                        fontSize = 16.sp
+                    )
 
-                Text(
-                    text = "Overtrading",
-                    fontWeight = FontWeight.Normal,
-                    color = Color.White,
-                    fontSize = 16.sp
-                )
-
-                Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "")
-
+                    Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = "")
+                }
             }
 
             Row(
@@ -279,15 +282,16 @@ fun TradingTypeUI() {
             }
 
             Card(
-                modifier = Modifier.padding(24.dp)
-                    .fillMaxSize(),
+                modifier = Modifier.padding(8.dp)
+                    .fillMaxWidth(),
                 elevation = CardDefaults.cardElevation(12.dp),
                 shape = CardDefaults.shape,
                 border = BorderStroke(2.dp, color = Color.Gray),
                 colors = CardDefaults.cardColors(containerColor = Color.Black)
 
             ) {
-                Column(modifier = Modifier,
+                Column(modifier = Modifier
+                    .padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center) {
                     Image(painter = painterResource(id = R.drawable.ic_launcher_background)
@@ -296,8 +300,45 @@ fun TradingTypeUI() {
                             .size(100.dp)
                             .clip(CircleShape)
                     )
+
+                    Text("Upload from local storage",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White)
+
+                    Text("All files types allowed. Max file size 10MB ",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = Color.Gray)
                 }
             }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Text("Add Notes",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Normal,
+                color = Color.White,
+                textAlign = TextAlign.Start
+            )
+
+
+            Card(
+                modifier = Modifier.padding(8.dp)
+                    .fillMaxSize(),
+                elevation = CardDefaults.cardElevation(12.dp),
+                shape = CardDefaults.shape,
+                border = BorderStroke(2.dp, color = Color.Gray),
+                colors = CardDefaults.cardColors(containerColor = Color.Black)
+
+            ) {
+                Text("Mention any further details here....",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Normal,
+                    color = Color.Gray,
+                    modifier = Modifier.padding(12.dp))
+            }
+
         }
     }
 }
